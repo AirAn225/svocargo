@@ -65,7 +65,7 @@ def fetch_flights(dir_type, flight_pattern):
             resp = res.json()
             return resp.get('data', []) if isinstance(resp, dict) else resp
     except Exception as e:
-        log.error(f"Ошибка запроса [{dir_type} | '{flight_pattern}']: {e}")
+        logging.error(f"Ошибка запроса [{dir_type} | '{flight_pattern}']: {e}")
     return []
 
 
