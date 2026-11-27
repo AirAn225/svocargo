@@ -108,7 +108,7 @@ for flight in all_flights:
         unique_flights.append(flight)
 
 print(f"\n==========================================")
-log.info(f"ГАРАНТИРОВАННЫЙ ИТОГ: Собрано {len(unique_flights)} уникальных рейсов!")
+logging.info(f"ГАРАНТИРОВАННЫЙ ИТОГ: Собрано {len(unique_flights)} уникальных рейсов!")
 print(f"==========================================")
 
 filename = os.path.join(DATA_DIR, 'schedule.json')
