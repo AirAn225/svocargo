@@ -65,7 +65,7 @@ def fetch_flights(dir_type, flight_pattern):
             resp = res.json()
             return resp.get('data', []) if isinstance(resp, dict) else resp
     except Exception as e:
-        print(f"Ошибка запроса [{dir_type} | '{flight_pattern}']: {e}")
+        log.error(f"Ошибка запроса [{dir_type} | '{flight_pattern}']: {e}")
     return []
 
 
@@ -108,7 +108,7 @@ for flight in all_flights:
         unique_flights.append(flight)
 
 print(f"\n==========================================")
-print(f"ГАРАНТИРОВАННЫЙ ИТОГ: Собрано {len(unique_flights)} уникальных рейсов!")
+log.info(f"ГАРАНТИРОВАННЫЙ ИТОГ: Собрано {len(unique_flights)} уникальных рейсов!")
 print(f"==========================================")
 
 filename = os.path.join(DATA_DIR, 'schedule.json')
