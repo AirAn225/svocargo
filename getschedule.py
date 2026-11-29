@@ -32,7 +32,7 @@ def get_formatted_date():
     # Форматируем в строку "день-месяц-год"
     return shifted_now.strftime('%Y-%m-%d')
 
-print(f'Будем искать расписание на {get_formatted_date}')
+print(f'Будем искать расписание на {get_formatted_date()}')
 
 
 url_api = 'https://moscow-cargo.com/intapi/schedule'
