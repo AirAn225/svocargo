@@ -61,6 +61,10 @@ def fetch_flights(dir_type, flight_pattern):
     }
     try:
         res = requests.post(url_api, data=payload, headers=headers, timeout=5)
+        logging.info(f"HTTP: {res.status_code}")
+        logging.info(f"Final URL: {res.url}")
+        logging.info(f"Response headers: {res.headers}")
+        logging.info(f"Response body: {res.text[:1000]}")
         if res.status_code == 200:
             resp = res.json()
             return resp.get('data', []) if isinstance(resp, dict) else resp
