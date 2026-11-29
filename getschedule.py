@@ -35,7 +35,7 @@ def get_formatted_date():
 print(f'Будем искать расписание на {get_formatted_date()}')
 
 
-url_api = 'https://moscow-cargo.com/intapi/schedule'
+url_api = 'https://www.moscow-cargo.com/intapi/schedule'
 
 headers = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
