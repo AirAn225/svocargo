@@ -49,28 +49,54 @@ SERVER_LIMIT = 300  # Жесткий лимит сервера
 
 
 def fetch_flights(dir_type, flight_pattern):
-    """Отправляет запрос к API с заданным шаблоном номера рейса"""
-    payload = {
-        'dir': dir_type,
-        'dest': '',
-        'ac': '',
-        'flight': flight_pattern,
-        'date_from': get_formatted_date(),
-        'date_to': get_formatted_date(),
-        'version': '5.1'
-    }
+
+    session = requests.Session()
+
+    session.headers.update(headers)
+
     try:
-        res = requests.post(url_api, data=payload, headers=headers, timeout=5)
-        logging.info(f"HTTP: {res.status_code}")
-        logging.info(f"Final URL: {res.url}")
-        logging.info(f"Response headers: {res.headers}")
-        logging.info(f"Response body: {res.text[:1000]}")
-        if res.status_code == 200:
-            resp = res.json()
-            return resp.get('data', []) if isinstance(resp, dict) else resp
-    except Exception as e:
-        logging.error(f"Ошибка запроса [{dir_type} | '{flight_pattern}']: {e}")
-    return []
+        # Сначала открываем страницу расписания
+        page = session.get(
+            'https://www.moscow-cargo.com/uslugi/flights',
+            timeout=15
+        )
+
+        logging.info(f"PAGE STATUS: {page.status_code}")
+        logging.info(f"COOKIES: {session.cookies.get_dict()}")
+
+        payload = {
+            'dir': dir_type,
+            'dest': '',
+            'ac': '',
+            'flight': flight_pattern,
+            'date_from': get_formatted_date(),
+            'date_to': get_formatted_date(),
+            'version': '5.1'
+        }
+
+        res = session.post(
+            url_api,
+            data=payload,
+            timeout=15
+        )
+
+        logging.info(f"API STATUS: {res.status_code}")
+        logging.info(f"API RESPONSE: {res.text[:1000]}")
+
+        res.raise_for_status()
+
+        resp = res.json()
+
+        return resp.get('data', []) if isinstance(resp, dict) else resp
+
+    except Exception:
+        logging.exception(
+            f"Ошибка запроса [{dir_type} | {flight_pattern}]"
+        )
+        return []
+
+    finally:
+        session.close()
 
 
 all_flights = []
