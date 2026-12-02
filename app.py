@@ -1191,33 +1191,23 @@ def save_svo_status(status, description, source, message_id):
     except Exception as e:
         log.error(f'Ошибка сохранения статуса SVO: {e}')
 def parse_svo_status(text):
-    text = text.lower()
+    text = ' '.join(text.lower().split())
 
-    # Проверяем, относится ли сообщение к Шереметьево
-    if 'Шереметьево' not in text and 'svo' not in text:
+    if 'шереметьево' not in text and 'svo' not in text:
         return None
 
-    # Ограничения сняты
-    if (
-        'ограничения сняты' in text
-        or 'сняты ограничения' in text
-    ):
-        return (
-            'normal',
-            'Ограничения сняты'
-        )
+    if 'ограничения сняты' in text or 'сняты ограничения' in text:
+        return 'normal', 'Ограничения сняты'
 
-    # Работа по согласованию
     if 'по согласованию' in text:
         return (
             'restricted_by_agreement',
             'Приём и выпуск воздушных судов по согласованию'
         )
 
-    # Введены временные ограничения
     if (
-        'введены ограничения' in text
-        or 'временные ограничения' in text
+        'временные ограничения' in text
+        or 'введены ограничения' in text
         or 'ограничения на прием' in text
         or 'ограничения на приём' in text
     ):
