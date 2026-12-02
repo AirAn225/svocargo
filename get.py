@@ -39,13 +39,16 @@ def get_aircraft_photo(REGISTRATION):
         response.raise_for_status()
 
         data = response.json()
+        jetphotos = data.get('JetPhotos') or {}
+        images = jetphotos.get('Images') or []
+        gimages = images[0] if images else None
 
         #print("\nПолный ответ JetAPI:")
-        aircraft = data.get("Aircraft", "-")
-        livery = data.get("Airline", "-")
-        airline = data.get("Operator", "-")
-        typecode = data.get("TypeCode", "-")
-        mode_s = data.get("ModeS", "-")
+        aircraft = gimages.get("Aircraft", "-")
+        livery = gimages.get("Airline", "-")
+        airline = gimages.get("Operator", "-")
+        typecode = gimages.get("TypeCode", "-")
+        mode_s = gimages.get("ModeS", "-")
         #print(aircraft)
         #print(livery)
         #print(airline)
@@ -71,7 +74,6 @@ def get_aircraft_photo(REGISTRATION):
     data = response.json()
     jetphotos = data.get('JetPhotos') or {}
     images = jetphotos.get('Images') or []
-
     url = images[0].get('Image') if images else None
 
     if url:
