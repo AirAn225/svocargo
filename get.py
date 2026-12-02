@@ -69,8 +69,15 @@ def get_aircraft_photo(REGISTRATION):
     )
 
     data = response.json()
-    images = data.get('Images') or []  # None/отсутствие -> []
-    url = images[0]['Image'] if images else None
+    jetphotos = data.get('JetPhotos') or {}
+    images = jetphotos.get('Images') or []
+
+    url = images[0].get('Image') if images else None
+
+    if url:
+        log.info(f'Найдено изображение: {url}')
+    else:
+        log.warning('Изображений нет')
 
     if url:
         log.info(url)
