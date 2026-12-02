@@ -513,7 +513,7 @@ def send_aircraft_card(bot, message, registration):
         "━━━━━━━━━━━━━━━━━━\n\n"
         f"🛩 <b>{registration}</b>\n"
         "━━━━━━━━━━━━━━━━━━\n"
-        f"🎨 <b>Airline:</b> {aircraft_type}\n"
+        f"🎨 <b>Airline:</b> {airline}\n"
         f"📋 <b>Aircraft:</b> {aircraft_type}\n"
         f"📡 <b>Mode S:</b> {mode_s}\n"
         "━━━━━━━━━━━━━━━━━━\n"
