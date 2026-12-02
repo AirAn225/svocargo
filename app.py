@@ -505,9 +505,7 @@ def send_aircraft_card(bot, message, registration):
     # Подготавливаем данные
     registration = html.escape(aircraft["registration"])
     airline = html.escape(aircraft["airline"])
-    livery = html.escape(aircraft["livery"])
     aircraft_type = html.escape(aircraft["aircraft_type"])
-    type_code = html.escape(aircraft.get("type_code", "—"))
     mode_s = html.escape(aircraft.get("mode_s", "—"))
 
     caption = (
