@@ -45,10 +45,8 @@ def get_aircraft_photo(REGISTRATION):
 
         #print("\nПолный ответ JetAPI:")
         aircraft = gimages.get("Aircraft", "-")
-        livery = gimages.get("Airline", "-")
-        airline = gimages.get("Operator", "-")
-        typecode = gimages.get("TypeCode", "-")
-        mode_s = gimages.get("ModeS", "-")
+        airline = gimages.get("Airline", "-")
+        mode_s = gimages.get("Serial", "-")
         #print(aircraft)
         #print(livery)
         #print(airline)
@@ -98,9 +96,7 @@ def get_aircraft_photo(REGISTRATION):
                 {
                     "registration": REGISTRATION,
                     "airline": airline,
-                    "livery": livery,
                     "aircraft_type": aircraft,
-                    "type_code": typecode,
                     "mode_s": mode_s,
                     "photo": url
                 }
