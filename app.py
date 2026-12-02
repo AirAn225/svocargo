@@ -466,6 +466,16 @@ def save_user(user):
 
 
 #####################################################################################
+def normalize_registration(reg):
+    return (
+        reg.upper()
+        .strip()
+        .replace('–', '-')
+        .replace('−', '-')
+        .replace('-', '-')
+        .replace(' ', '')
+    )
+
 def send_aircraft_card(bot, message, registration):
     # Читаем базу карточек
     try:
@@ -477,11 +487,12 @@ def send_aircraft_card(bot, message, registration):
 
     # Ищем самолёт по регистрации
     aircraft = next(
-        (
-            item for item in aircraft_cards
-            if item["registration"].upper() == registration.upper()
-        ),
-        None
+    (
+        item for item in aircraft_cards
+        if normalize_registration(item.get("registration", ""))
+        == normalize_registration(registration)
+    ),
+    None
     )
 
     if aircraft is None:
@@ -503,14 +514,10 @@ def send_aircraft_card(bot, message, registration):
         "✈️ <b>AIRCRAFT PROFILE</b>\n"
         "━━━━━━━━━━━━━━━━━━\n\n"
         f"🛩 <b>{registration}</b>\n"
-        f"<b>{airline}</b>\n"
-        f"🎨 {livery}\n\n"
         "━━━━━━━━━━━━━━━━━━\n"
         f"📋 <b>Aircraft:</b> {aircraft_type}\n"
-        f"🔖 <b>Type:</b> {type_code}\n"
         f"📡 <b>Mode S:</b> {mode_s}\n"
         "━━━━━━━━━━━━━━━━━━\n"
-        "✈️ <i>AIRCRAFT DATABASE</i>"
     )
 
     bot.send_photo(
